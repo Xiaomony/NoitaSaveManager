@@ -7,8 +7,8 @@ members = [
 ]
 
 [workspace.package]
-version = "4.2.4"
+version = "4.2.5"
 edition = "2024"
 
 [workspace.dependencies]
-rust-i18n = "4.0.0"
+rust-i18n = "4.2.4"

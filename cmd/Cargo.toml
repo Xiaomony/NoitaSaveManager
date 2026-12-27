@@ -7,10 +7,10 @@ build = "build.rs"
 [dependencies]
 colored = "3.1.1"
 noita_save_manager_core = { path = "../core/" }
-regex = "1.12.3"
+regex = "1.13.2"
 rust-i18n = { workspace = true }
-rustyline = "18.0.0"
-unicode-width = "0.2.2"
+rustyline = "19.0.0"
+unicode-width = "0.2.3"
 
 [build-dependencies]
 winres = "0.1.12"
