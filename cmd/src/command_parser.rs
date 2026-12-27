@@ -137,13 +137,13 @@ impl<'a> CommandParser<'a> {
 
         // DELETE
         new.add_command(
-            &["delete", "d", "del"],
+            &["delete", "d", "del", "rm"],
             &t!("exp.delete"),
             &t!("man.delete"),
             Self::delete,
         );
         new.add_command(
-            &["qdelete", "qd", "qdel"],
+            &["qdelete", "qd", "qdel", "qrm"],
             &t!("exp.qdelete"),
             &t!("man.qdelete"),
             Self::quick_delete,
@@ -245,18 +245,13 @@ impl<'a> CommandParser<'a> {
                 .any(|&sub_item| sub_item == parameter.first().unwrap())
         }) {
             CMDOPT.log_green(format!(
-                "[{}]\t\t{}: {}",
-                item.cmd_name[0],
+                "{: <20}{}: {: <30}{}\n",
+                "[".to_string() + item.cmd_name[0] + "]",
                 t!("msg.aliases"),
-                item.cmd_name[1]
+                item.cmd_name[1..].join(" / "),
+                item.cmd_explanation
             ));
-            if item.cmd_name.len() >= 2 {
-                for i in 2..item.cmd_name.len() {
-                    CMDOPT.log_green(format!(" / {}", item.cmd_name[i]));
-                }
-            }
-            CMDOPT.log_green(format!("{: >20}\n", item.cmd_explanation));
-            CMDOPT.log_green(item.cmd_manual.clone());
+            CMDOPT.log(item.cmd_manual.clone());
         }
         Ok(true)
     }
