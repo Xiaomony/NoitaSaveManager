@@ -10,9 +10,6 @@ The application currently support:
 - English(en_GB, AI translated)
 - Japanese(AI translated)
 
-> The command-line version support _**Linux**_, you can manually download it from release page or use the [install script](./Linux/install.sh) <br/> Also, you can use the following command:<br/>
-> `sudo -E sh -c "$(curl -L https://raw.github.com/Xiaomony/NoitaSaveManager/main/Linux/install.sh)"`
-
 |                      GUI(dark)                       |                       GUI(light)                       |                    CMD                     |
 | :--------------------------------------------------: | :----------------------------------------------------: | :----------------------------------------: |
 | ![preview_GUI_dark](./docs/res/preview_GUI_dark.png) | ![preview_GUI_light](./docs/res/preview_GUI_light.png) | ![preview_CMD](./docs/res/preview_CMD.png) |
@@ -21,6 +18,7 @@ The application currently support:
 2. [Command Line Usage](#command-line-usage)
 3. [Save Info File](#save-info-file)
 4. [Command List](#command-list)
+5. [Install/Uninstall for Linux](#install%2Funinstall-for-linux)
 
 ## How to use & Notes
 
@@ -153,3 +151,25 @@ If you’re not familiar with JSON files, it’s best **not to edit this file ma
 |   lock    |              |     lc / f      |                      Lock a save                       |
 |  unlock   |              |     ul / uf     |                     Unlock a save                      |
 |   usage   |              |       use       |                    Check disk usage                    |
+
+## Install/Uninstall for Linux
+
+- Install:<br/>
+  You can manually download it from _**release page**_ or use the [install script](./Linux/install.sh)<br/>
+  Also, you can use the following command:
+
+    ```bash
+    sudo -E sh -c "$(curl -L https://raw.githubusercontent.com/Xiaomony/NoitaSaveManager/main/Linux/install.sh)"
+    ```
+
+- Uninstall:<br/>
+    1. Remove it manually:
+        - Remove `/opt/NoitaSaveManager/`
+        - Remove `/usr/share/applications/noita-save-manager.desktop`
+        - Remove saved game saves (`~/.local/share/NoitaSaveManager`) if you want
+    2. Or use the [uninstall script](./Linux/uninstall.sh)<br/>
+    3. Also, you can execute the following command:
+
+    ```bash
+    sudo -E sh -c "$(curl -L https://raw.githubusercontent.com/Xiaomony/NoitaSaveManager/main/Linux/uninstall.sh)"
+    ```

@@ -1,8 +1,5 @@
 # Noita Save Manager
 
-> 命令行版本支持***Linux***，可以在Release页面下载或者使用[安装脚本](../Linux/install.sh) <br/> 也可以使用如下命令进行安装：<br/>
-> `sudo -E sh -c "$(curl -L https://raw.github.com/Xiaomony/NoitaSaveManager/main/Linux/install.sh)"`
-
 |                    GUI(dark)                    |                    GUI(light)                     |                  CMD                  |
 | :---------------------------------------------: | :-----------------------------------------------: | :-----------------------------------: |
 | ![preview_GUI_dark](./res/preview_GUI_dark.png) | ![preview_GUI_light](./res/preview_GUI_light.png) | ![preview_CMD](./res/preview_CMD.png) |
@@ -11,6 +8,7 @@
 - [命令行程序使用说明](#命令行程序使用说明)
 - [存档信息文件](#存档信息文件)
 - [命令列表](#命令列表)
+- [Linux安装/卸载](#linux安装卸载)
 
 ## 使用说明及注意事项
 
@@ -119,3 +117,25 @@
 |   lock    |              |      lc 或 f      |                       锁定存档                       |
 |  unlock   |              |     ul 或 uf      |                       解锁存档                       |
 |   usage   |              |        use        |                     查看磁盘用量                     |
+
+## Linux安装/卸载
+
+- 安装：<br/>
+  可以从 _**Release页面**_ 手动下载，或使用[安装脚本](../Linux/install.sh)<br/>
+  也可以执行以下命令：
+
+    ```bash
+    sudo -E sh -c "$(curl -L https://raw.githubusercontent.com/Xiaomony/NoitaSaveManager/main/Linux/install.sh)"
+    ```
+
+- 卸载：<br/>
+    1. 手动删除：
+        - 删除 `/opt/NoitaSaveManager/`
+        - 删除 `/usr/share/applications/noita-save-manager.desktop`
+        - 如有需要，删除存档文件（`~/.local/share/NoitaSaveManager`）
+    2. 或使用[卸载脚本](../Linux/uninstall.sh)<br/>
+    3. 也可以执行以下命令：
+
+    ```bash
+    sudo -E sh -c "$(curl -L https://raw.githubusercontent.com/Xiaomony/NoitaSaveManager/main/Linux/uninstall.sh)"
+    ```

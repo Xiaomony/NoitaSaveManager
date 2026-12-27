@@ -3,9 +3,10 @@ green() { printf '\033[32m%s\033[0m\n' "$*"; }
 yellow() { printf '\033[33m%s\033[0m\n' "$*"; }
 blue() { printf '\033[34m%s\033[0m\n' "$*"; }
 
-if [ "$EUID" -ne 0 ]; then
-    red "The installation script requires root permission. Enhancing permission..."
-    exec sudo -E "$0" "$@"
+if [[ "$EUID" -ne 0 ]]; then
+    red "The installation script requires root permission. Please execute it with 'sudo -E'..."
+    exit
+    # exec sudo -E "$0" "$@"
 else
     yellow "Now running as root"
 fi
@@ -22,11 +23,11 @@ exe_name='noita_save_manager_cmd'
 echo "Install the program to '${install_path}'"
 
 # existing installed files detection
-if [ -e "${install_path}" ]; then
+if [[ -e "${install_path}" ]]; then
     confirm_prompt="$(yellow "The install path '${install_path}' exists.
 Proceeding installation will remove them first(y/n):")"
-    read -p "$confirm_prompt" confirm
-    if [ "$confirm" = "y" ] || [ "$confirm" = "yes" ]; then
+    read -rp "$confirm_prompt" confirm
+    if [[ "$confirm" = "y" || "$confirm" = "yes" ]]; then
         rm -rf "${install_path}"
         green "'${install_path}' removed"
     else
